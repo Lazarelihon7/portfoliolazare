@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazare LIHONOU - Portfolio Professionnel</title>
+    <!-- Google Fonts: Playfair Display & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* CSS Integré */
+        :root {
+            --bg-color: #0a0a0a;
+            --bg-lighter: #151515;
+            --bg-card: #1c1c1c;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f3e5ab;
+            --accent-gold-dark: #aa8c2c;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .gold-text {
+            color: var(--accent-gold);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        /* Capture Page (Login) */
+        #capture-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .capture-card {
+            background: rgba(25, 25, 25, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .capture-card h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .capture-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            border: 1px solid #444;
+            background: #fff;
+            color: #333;
+            font-family: var(--font-body);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .login-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .login-btn.guest {
+            background: transparent;
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .login-btn.guest:hover {
+            background: var(--accent-gold);
+            color: var(--bg-color);
+        }
+
+        /* Main Layout */
+        #main-app {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links li::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links li:hover::after,
+        .nav-links li.active::after {
+            width: 100%;
+        }
+
+        .nav-links li:hover,
+        .nav-links li.active {
+            color: var(--accent-gold);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition-smooth);
+        }
+
+        /* Sections */
+        .page-section {
+            display: none;
+            padding: 100px 5% 50px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        #accueil {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Formations Section */
+        .formations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .formation-card {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .formation-card:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .formation-content {
+            padding: 2.5rem;
+            flex: 1;
+        }
+
+        .formation-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .formation-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details p,
+        .contact-details a {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent-gold);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-lighter);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Floating WhatsApp Icon */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0px 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20b858;
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+
+            .about-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition-smooth);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .formation-card {
+                flex-direction: column;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE DE CAPTURE -->
+    <div id="capture-page">
+        <div class="capture-card">
+            <h1>Lazare LIHONOU</h1>
+            <p>Web Entrepreneur & Formateur</p>
+
+            <button class="login-btn" onclick="enterSite()">
+                <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                    <path fill="#EA4335"
+                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                    <path fill="#4285F4"
+                        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                    <path fill="#FBBC05"
+                        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                    <path fill="#34A853"
+                        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                </svg>
+                Se connecter avec Google
+            </button>
+            <button class="login-btn guest" onclick="enterSite()">
+                Continuer en tant qu'invité
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div id="main-app">
+        <!-- NAVIGATION -->
+        <nav>
+            <div class="logo" onclick="navigate('accueil')">L.L</div>
+            <ul class="nav-links" id="nav-links">
+                <li onclick="navigate('accueil')" class="active">Accueil</li>
+                <li onclick="navigate('apropos')">À Propos</li>
+                <li onclick="navigate('services')">Services</li>
+                <li onclick="navigate('formations')">Formations</li>
+                <li onclick="navigate('contact')">Contact</li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- SECTION: ACCUEIL -->
+        <section id="accueil" class="page-section active">
+            <div class="hero-content">
+                <h1 class="hero-title">Je suis <span class="gold-text">Lazare LIHONOU</span></h1>
+                <h2 class="hero-subtitle">Web Entrepreneur & Formateur</h2>
+                <p class="hero-desc">Expert en E-commerce, Création Web et Importation Chine-Afrique. J'accompagne les
+                    entreprises et particuliers dans leur transformation digitale et leur réussite financière.</p>
+                <div class="hero-buttons">
+                    <a href="#" onclick="navigate('services'); return false;" class="btn btn-primary">Découvrir mes
+                        services</a>
+                    <a href="#" onclick="navigate('contact'); return false;" class="btn btn-outline">Me contacter</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: À PROPOS -->
+        <section id="apropos" class="page-section">
+            <h2 class="section-title">À Propos de <span class="gold-text">Moi</span></h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="profile.png" alt="Photo de profil de Lazare LIHONOU"
+                        style="width: 100%; height: 100%; max-height: 500px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+                <div class="about-text">
+                    <h3>Mon Parcours</h3>
+                    <br>
+                    <p>Passionné par le monde du numérique et du commerce international, j'ai développé au fil des
+                        années une expertise solide dans la création de solutions web performantes et la mise en place
+                        de business model rentables.</p>
+                    <p>Mon approche combine stratégie digitale (E-commerce, Marketing) et pragmatisme commercial (Import
+                        Chine-Afrique), me permettant d'offrir un accompagnement global à mes clients.</p>
+                    <p>En tant que formateur et coach, ma mission est de transmettre ces compétences clés pour permettre
+                        à d'autres de bâtir leur indépendance financière.</p>
+
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-number">+15</div>
+                            <div class="stat-label">Années d'expérience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">+500</div>
+                            <div class="stat-label">Personnes formées</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">+100</div>
+                            <div class="stat-label">Projets Web réalisés</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Support Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SERVICES -->
+        <section id="services" class="page-section">
+            <h2 class="section-title">Mes <span class="gold-text">Services</span></h2>
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3 class="service-title">Création Web</h3>
+                    <p class="service-desc">Conception de sites vitrines et applications web sur mesure, avec un design
+                        premium, responsive et optimisé pour le référencement (SEO).</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛒</div>
+                    <h3 class="service-title">E-commerce</h3>
+                    <p class="service-desc">Création de boutiques en ligne performantes (Shopify, WooCommerce),
+                        optimisation des taux de conversion et gestion de catalogues produits.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🚢</div>
+                    <h3 class="service-title">Import Chine-Afrique</h3>
+                    <p class="service-desc">Accompagnement complet pour sourcer, négocier et importer des marchandises
+                        de la Chine vers l'Afrique en toute sécurité et rentabilité.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3 class="service-title">Formation</h3>
+                    <p class="service-desc">Programmes de formation intensifs sur le digital, le e-commerce et le
+                        business en ligne pour acquérir des compétences concrètes et monétisables.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3 class="service-title">Coaching Personnalisé</h3>
+                    <p class="service-desc">Accompagnement one-to-one pour débloquer votre business, structurer votre
+                        stratégie et atteindre vos objectifs financiers plus rapidement.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3 class="service-title">Marketing Digital</h3>
+                    <p class="service-desc">Stratégies d'acquisition de trafic, publicité sur les réseaux sociaux
+                        (Facebook, Instagram Ads), et fidélisation client pour booster votre CA.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION: FORMATIONS -->
+        <section id="formations" class="page-section">
+            <h2 class="section-title">Mes <span class="gold-text">Formations</span></h2>
+            <div class="formations-list">
+
+                <div class="formation-card">
+                    <div class="formation-content">
+                        <h3 class="formation-title">Masterclass E-commerce Rentable</h3>
+                        <p class="formation-desc">Apprenez à lancer une boutique en ligne de A à Z sans stock initial
+                            (Dropshipping) ou avec votre propre marque. Recherche de produits gagnants, création du
+                            site, et stratégies publicitaires avancées.</p>
+                        <a href="#" onclick="navigate('contact'); return false;" class="btn btn-outline">M'inscrire</a>
+                    </div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-content">
+                        <h3 class="formation-title">Expert Import Chine-Afrique</h3>
+                        <p class="formation-desc">Le guide complet pour maîtriser Alibaba, trouver des fournisseurs
+                            fiables, gérer la logistique (fret maritime/aérien), dédouaner vos marchandises et vendre
+                            sur les marchés africains avec de fortes marges.</p>
+                        <a href="#" onclick="navigate('contact'); return false;" class="btn btn-outline">M'inscrire</a>
+                    </div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-content">
+                        <h3 class="formation-title">Développeur Web Freelance</h3>
+                        <p class="formation-desc">Devenez un créateur de sites web professionnel. Maîtrisez HTML, CSS,
+                            JavaScript, et les CMS. Apprenez à trouver des clients, vendre vos services à haute valeur
+                            et bâtir une agence rentable.</p>
+                        <a href="#" onclick="navigate('contact'); return false;" class="btn btn-outline">M'inscrire</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION: CONTACT -->
+        <section id="contact" class="page-section">
+            <h2 class="section-title">Me <span class="gold-text">Contacter</span></h2>
+            <div class="contact-container">
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:lazarelihonou@gmail.com">lazarelihonou@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/22964130523" target="_blank">+229 64 13 05 23</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Localisation</h4>
+                            <p>Bénin (Disponible à l'international)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="waForm" onsubmit="sendWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="name">Votre Nom & Prénom *</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Ex: Jean Dupont">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Sujet de votre demande *</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="" disabled selected>Choisissez une option...</option>
+                                <option value="Création de site web">Création de site web</option>
+                                <option value="Accompagnement E-commerce">Accompagnement E-commerce</option>
+                                <option value="Import Chine-Afrique">Import Chine-Afrique</option>
+                                <option value="Inscription Formation">Inscription à une formation</option>
+                                <option value="Coaching">Coaching privé</option>
+                                <option value="Autre">Autre demande</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Votre Message *</label>
+                            <textarea id="message" class="form-control" required
+                                placeholder="Détaillez votre besoin ici..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer sur WhatsApp</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/22964130523" class="whatsapp-float" target="_blank" title="Contactez-moi sur WhatsApp"
+        id="wa-float" style="display:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path
+                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
+        </svg>
+    </a>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+        // Fonction pour entrer sur le site (depuis page de capture)
+        function enterSite() {
+            document.getElementById('capture-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('capture-page').style.display = 'none';
+
+                const mainApp = document.getElementById('main-app');
+                mainApp.style.display = 'block';
+                // Petit délai pour assurer la transition d'opacité
+                setTimeout(() => {
+                    mainApp.style.opacity = '1';
+                }, 50);
+
+                document.getElementById('wa-float').style.display = 'flex';
+            }, 500);
+        }
+
+        // Système de Navigation SPA
+        function navigate(pageId) {
+            // Masquer toutes les sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Retirer l'état actif des liens de menu
+            const navItems = document.querySelectorAll('.nav-links li');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Afficher la section demandée
+            document.getElementById(pageId).classList.add('active');
+
+            // Mettre en surbrillance le menu cliqué
+            navItems.forEach(item => {
+                if (item.textContent.toLowerCase().replace('à ', 'a').replace(' ', '') === pageId) {
+                    item.classList.add('active');
+                } else if (pageId === 'apropos' && item.textContent === 'À Propos') {
+                    item.classList.add('active');
+                }
+            });
+
+            // Fermer le menu mobile si ouvert
+            const navLinks = document.getElementById('nav-links');
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+
+            // Scroll en haut
+            window.scrollTo(0, 0);
+        }
+
+        // Toggle Menu Mobile
+        function toggleMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Envoi du formulaire via WhatsApp
+        function sendWhatsApp(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Numéro cible
+            const phone = "22964130523";
+
+            // Construction du message formaté pour WhatsApp
+            let text = `*NOUVELLE DEMANDE DE CONTACT* %0A%0A`;
+            text += `*Nom:* ${name} %0A`;
+            text += `*Sujet:* ${subject} %0A%0A`;
+            text += `*Message:* %0A${message}`;
+
+            // Remplacer les sauts de ligne pour l'URL
+            text = text.replace(/\n/g, "%0A");
+
+            // Redirection vers WhatsApp
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+
+</html>
